@@ -1,0 +1,35 @@
+<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="bodyGrad" cx="40%" cy="40%" r="60%" fx="30%" fy="30%">
+      <stop offset="0%" style="stop-color:#FFEB3B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FBC02D;stop-opacity:1" />
+    </radialGradient>
+    <radialGradient id="headGrad" cx="40%" cy="40%" r="60%" fx="30%" fy="30%">
+      <stop offset="0%" style="stop-color:#FFEB3B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FBC02D;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="beakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E65100;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Tail/Body -->
+  <path d="M25,65 C15,55 10,45 25,35 C35,25 55,25 70,45 C85,55 85,75 70,85 C50,95 35,75 25,65 Z" fill="url(#bodyGrad)" stroke="#F9A825" stroke-width="1"/>
+  
+  <!-- Wing -->
+  <path d="M35,55 C45,45 60,45 70,55 C65,70 45,70 35,55 Z" fill="#FDD835" stroke="#F9A825" stroke-width="1"/>
+
+  <!-- Head -->
+  <circle cx="70" cy="35" r="22" fill="url(#headGrad)" stroke="#F9A825" stroke-width="1"/>
+
+  <!-- Eye -->
+  <circle cx="78" cy="28" r="4" fill="white"/>
+  <circle cx="80" cy="28" r="2" fill="black"/>
+  
+  <!-- Beak -->
+  <path d="M88,32 Q100,28 98,40 Q90,45 85,38" fill="url(#beakGrad)" stroke="#E65100" stroke-width="1"/>
+  
+  <!-- Water Reflection/Ripple hint -->
+  <path d="M20,90 Q50,95 80,90" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+</svg>

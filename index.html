@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duck Race Offline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="game-container">
+        <!-- Setup Screen -->
+        <div id="setup-screen">
+            <h1>🦆 Duck Race 🏁</h1>
+
+            <div class="input-group">
+                <label for="names-input">Tên các con vịt (Mỗi tên trên một dòng):</label>
+                <textarea id="names-input" placeholder="Duck 1&#10;Duck 2&#10;Duck 3"></textarea>
+                <div class="button-group">
+                    <button type="button" class="control-btn" id="shuffle-btn" title="Shuffle list">🔀 Xáo trộn</button>
+                    <button type="button" class="control-btn" id="sort-btn" title="Sort list">🔤 A-Z</button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="duration-input">Thời gian đua (Giây):</label>
+                <select id="duration-input">
+                    <option value="5">5 giây</option>
+                    <option value="10" selected>10 giây</option>
+                    <option value="15">15 giây</option>
+                    <option value="20">20 giây</option>
+                    <option value="30">30 giây</option>
+                </select>
+            </div>
+
+            <button id="start-btn">Bắt đầu đua!</button>
+        </div>
+
+        <!-- Race Screen -->
+        <div id="race-screen">
+            <canvas id="fireworks-canvas"></canvas>
+            <div class="finish-line"></div>
+            <!-- Lanes will be generated here -->
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen">
+            <div class="winner-card">
+                <h2>🏆 CHIẾN THẮNG! 🏆</h2>
+                <img src="duck.svg" class="winner-duck" alt="Winner Duck">
+                <h3 class="winner-name" id="winner-name-display">Name</h3>
+                <button id="restart-btn">Bắt đầu lại</button>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h3>📜 Lịch sử chiến thắng</h3>
+                    <button type="button" class="control-btn clear-btn" id="clear-history-btn">Xóa lịch sử</button>
+                </div>
+                <div id="history-list" class="history-list">
+                    <p class="no-history">Chưa có lịch sử</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

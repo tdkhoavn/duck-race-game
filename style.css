@@ -1,0 +1,351 @@
+:root {
+    --water-color: #4fc3f7;
+    --water-dark: #29b6f6;
+    --lane-border: rgba(255, 255, 255, 0.3);
+    --text-color: #333;
+    --accent-color: #ff9800;
+    --bg-color: #e0f7fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow: hidden;
+}
+
+#game-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Setup Screen */
+#setup-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 20px;
+    background: white;
+    z-index: 10;
+}
+
+h1 {
+    color: var(--accent-color);
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+    width: 100%;
+    max-width: 500px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+textarea {
+    width: 100%;
+    height: 200px;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-family: inherit;
+    resize: vertical;
+}
+
+select,
+input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+button {
+    background-color: var(--accent-color);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    justify-content: center;
+}
+
+.control-btn {
+    background-color: #4caf50;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 8px;
+    flex: 1;
+    max-width: 150px;
+}
+
+.control-btn:hover {
+    background-color: #45a049;
+}
+
+.clear-btn {
+    background-color: #f44336;
+    font-size: 12px;
+    padding: 6px 12px;
+    flex: none;
+    max-width: none;
+}
+
+.clear-btn:hover {
+    background-color: #da190b;
+}
+
+/* Race Screen */
+#race-screen {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    background-color: var(--water-color);
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.finish-line {
+    position: absolute;
+    right: 50px;
+    top: 0;
+    bottom: 0;
+    width: 30px;
+    background-image: linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000),
+        linear-gradient(45deg, #000 25%, transparent 25%, transparent 75%, #000 75%, #000);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    background-color: white;
+    z-index: 1;
+}
+
+.lane {
+    position: relative;
+    height: 60px;
+    border-bottom: 1px solid var(--lane-border);
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    width: 100%;
+}
+
+.duck-wrapper {
+    position: absolute;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+    height: 60px;
+    z-index: 2;
+    transition: transform 0.1s linear;
+    overflow: visible;
+}
+
+.duck-img {
+    width: 40px;
+    height: 40px;
+    animation: bob 1s infinite ease-in-out alternate;
+}
+
+.duck-name {
+    position: absolute;
+    right: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 2px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-right: 5px;
+    font-weight: bold;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.duck-number {
+    position: absolute;
+    left: 50%;
+    top: 55%;
+    transform: translate(-50%, -50%);
+    font-size: 14px;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 3px #000, 1px 1px 2px #000;
+    z-index: 5;
+    pointer-events: none;
+}
+
+@keyframes bob {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-5px);
+    }
+}
+
+/* Results Screen */
+#results-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    color: white;
+}
+
+.winner-card {
+    background: white;
+    color: #333;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.winner-duck {
+    width: 100px;
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.winner-name {
+    font-size: 2em;
+    color: var(--accent-color);
+    margin: 10px 0;
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.history-section {
+    background: rgba(255, 255, 255, 0.95);
+    color: #333;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-header h3 {
+    margin: 0;
+    color: var(--accent-color);
+    font-size: 1.2em;
+}
+
+.history-list {
+    max-height: 250px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    background: white;
+}
+
+.history-item {
+    padding: 12px;
+    margin-bottom: 8px;
+    background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-color);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.history-item:last-child {
+    margin-bottom: 0;
+}
+
+.history-item-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.history-item-time {
+    font-size: 0.85em;
+    color: #666;
+}
+
+.no-history {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
